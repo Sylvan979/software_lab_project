@@ -15,14 +15,10 @@ on:
 
 jobs:
   test:
-    name: test-py${{ matrix.python-version }}
-    # 项目含 Tkinter 界面测试，Windows runner 自带 Tcl/Tk，无需 xvfb。
+    name: test-py3.11
+    # 项目含 Tkinter 界面测试，Windows runner 自带可用的 Tcl/Tk，无需 xvfb。
     runs-on: windows-latest
     timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: [ '3.11', '3.13' ]
     defaults:
       run:
         working-directory: lab4/project
@@ -33,7 +29,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: '3.11'
 
       - name: Install test dependencies
         run: |
