@@ -341,12 +341,13 @@ jobs:
   `init.tcl` 的环境问题，不是项目代码缺陷，故不纳入矩阵。
 - `working-directory` 指向 `lab4/project`，与仓库“根目录放三份实验资料、
   实验四独立工程”的结构一致。
-- 步骤顺序为：检出 → 装 Python → 装测试依赖 → `compileall` 语法检查 →
-  `pytest` 全量测试。任何一步失败都会让工作流变红。
 
-运行结果见下图，任务与全部 9 个步骤均为绿色。
+运行结果见下图，上图为运行摘要（工作流 `Lab4 CI`、触发方式 push、状态
+Success），下图为任务 `test-py3.11` 的全部步骤，均为绿色。
 
-![GitHub Actions 运行成功：工作流 Lab4 CI，触发方式 push，全部步骤绿色](../screenshots/actions-success.png){width=78%}
+![GitHub Actions 运行摘要：工作流 Lab4 CI，触发方式 push，状态 Success](../screenshots/actions-summary.png){width=70%}
+
+![任务 test-py3.11 的全部 9 个步骤均为绿色](../screenshots/actions-success.png){width=62%}
 
 # 缺陷修复
 
