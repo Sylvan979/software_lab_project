@@ -10,3 +10,4 @@ project/data/
 project/.testtmp/
 实验4_*.zip
 project/.hypothesis/
+.package/
