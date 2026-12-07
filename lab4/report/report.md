@@ -451,27 +451,3 @@ Bandit 剩余 11 条均为 `cli.py` 演示脚本与 `ui/merchant.py` 类型收�
 因此没有验证竞态条件下的资金一致性；形式化工具只做了可行性说明，没有
 对订单状态机做机器验证。若后续接入真实支付，应把资金流水与订单状态放入
 同一数据库事务，并补并发抢单、重复回调的测试。
-
-\newpage
-
-# 附录：复现命令
-
-```powershell
-# 安装测试依赖
-cd lab4/project
-python -m pip install -r requirements-dev.txt
-
-# 全量测试
-python -m pytest -q
-
-# 覆盖率
-python -m coverage run --source=app -m pytest -q tests
-python -m coverage report
-
-# 静态分析
-python -m pylint app
-python -m bandit -r app -f json -o ../analyze/bandit/report.json
-
-# 运行桌面程序
-python run.py
-```
