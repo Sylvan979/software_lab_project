@@ -19,7 +19,8 @@ python -m coverage report -m
 
 完整报告见 `coverage_cart.txt`；全项目覆盖率为 89%（`coverage_all.txt`）。
 
-回归用例 `unit/test_lab4_regressions.py` 覆盖本次 5 个修复点。
+回归用例 `unit/test_lab4_regressions.py` 覆盖本次 5 个可测试修复点；
+第 6 个修复（用显式校验替换 `assert`）由 Bandit 复扫与代码审阅确认。
 
 ## 2. 集成测试
 
