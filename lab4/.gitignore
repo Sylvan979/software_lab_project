@@ -1,0 +1,12 @@
+.local/
+.tmp/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.project/
+project/data/
+project/.testtmp/
+实验4_*.zip
+project/.hypothesis/

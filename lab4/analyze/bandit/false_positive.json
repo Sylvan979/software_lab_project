@@ -1,0 +1,22 @@
+{
+  "1": {
+    "CWE": "N/A",
+    "name": "AssertInDemoScript",
+    "File": "app/cli.py",
+    "Line": "25",
+    "At": "assert found is not None, f\"缺少演示账号 {phone}\"",
+    "tool": "Bandit 1.9.4 / B101 assert_used",
+    "verdict": "误报：演示脚本的数据前置条件断言，不是生产路径的用户输入校验",
+    "reason": "脚本只在 demo 命令下运行，失败即中止并给出明确信息"
+  },
+  "2": {
+    "CWE": "N/A",
+    "name": "RedundantAssertForTypeNarrowing",
+    "File": "app/ui/merchant.py",
+    "Line": "162",
+    "At": "assert store is not None",
+    "tool": "Bandit 1.9.4 / B101 assert_used",
+    "verdict": "误报：上一行已由 has_store 分支保证非 None，此断言仅用于类型收窄",
+    "reason": "若移除断言，静态类型检查会报 Optional，但运行时不可能为空"
+  }
+}

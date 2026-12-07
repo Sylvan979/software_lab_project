@@ -1,0 +1,6 @@
+﻿************* Module app.repository.database
+planted\app\repository\database.py:44:25: R1732: Consider using 'with' for resource-allocating operations (consider-using-with)
+
+--------------------------------------------------------------------
+Your code has been rated at 10.00/10 (previous run: 10.00/10, -0.00)
+

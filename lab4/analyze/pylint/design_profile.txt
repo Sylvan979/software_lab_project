@@ -1,0 +1,112 @@
+﻿************* Module app.cli
+app\cli.py:60:0: R0914: Too many local variables (22/15) (too-many-locals)
+app\cli.py:60:0: R0915: Too many statements (67/50) (too-many-statements)
+************* Module app.config
+app\config.py:18:0: R0902: Too many instance attributes (20/7) (too-many-instance-attributes)
+************* Module app.container
+app\container.py:28:0: R0902: Too many instance attributes (15/7) (too-many-instance-attributes)
+************* Module app.seed
+app\seed.py:35:0: R0914: Too many local variables (24/15) (too-many-locals)
+************* Module app.domain.models
+app\domain\models.py:80:0: R0902: Too many instance attributes (8/7) (too-many-instance-attributes)
+app\domain\models.py:98:0: R0902: Too many instance attributes (14/7) (too-many-instance-attributes)
+app\domain\models.py:128:0: R0902: Too many instance attributes (10/7) (too-many-instance-attributes)
+app\domain\models.py:242:0: R0902: Too many instance attributes (32/7) (too-many-instance-attributes)
+app\domain\models.py:282:0: R0902: Too many instance attributes (8/7) (too-many-instance-attributes)
+app\domain\models.py:297:0: R0902: Too many instance attributes (10/7) (too-many-instance-attributes)
+app\domain\models.py:311:0: R0902: Too many instance attributes (16/7) (too-many-instance-attributes)
+app\domain\models.py:331:0: R0902: Too many instance attributes (16/7) (too-many-instance-attributes)
+app\domain\models.py:364:0: R0902: Too many instance attributes (9/7) (too-many-instance-attributes)
+************* Module app.jobs.scheduler
+app\jobs\scheduler.py:40:0: R0903: Too few public methods (1/2) (too-few-public-methods)
+************* Module app.repository.codec
+app\repository\codec.py:44:0: R0911: Too many return statements (7/6) (too-many-return-statements)
+************* Module app.repository.repositories
+app\repository\repositories.py:300:0: R0902: Too many instance attributes (14/7) (too-many-instance-attributes)
+************* Module app.services.audit
+app\services\audit.py:13:4: R0913: Too many arguments (7/5) (too-many-arguments)
+************* Module app.services.orders
+app\services\orders.py:44:4: R0913: Too many arguments (8/5) (too-many-arguments)
+app\services\orders.py:44:4: R0917: Too many positional arguments (8/5) (too-many-positional-arguments)
+app\services\orders.py:66:4: R0914: Too many local variables (18/15) (too-many-locals)
+************* Module app.services.order_lifecycle
+app\services\order_lifecycle.py:32:4: R0913: Too many arguments (6/5) (too-many-arguments)
+************* Module app.services.refunds
+app\services\refunds.py:34:4: R0913: Too many arguments (7/5) (too-many-arguments)
+app\services\refunds.py:34:4: R0917: Too many positional arguments (7/5) (too-many-positional-arguments)
+app\services\refunds.py:159:4: R0913: Too many arguments (6/5) (too-many-arguments)
+app\services\refunds.py:243:4: R0913: Too many arguments (7/5) (too-many-arguments)
+************* Module app.services.stats
+app\services\stats.py:36:0: R0902: Too many instance attributes (9/7) (too-many-instance-attributes)
+************* Module app.services.stores
+app\services\stores.py:41:4: R0913: Too many arguments (7/5) (too-many-arguments)
+app\services\stores.py:233:4: R0913: Too many arguments (6/5) (too-many-arguments)
+app\services\stores.py:274:4: R0913: Too many arguments (7/5) (too-many-arguments)
+************* Module app.services.users
+app\services\users.py:58:4: R0913: Too many arguments (7/5) (too-many-arguments)
+app\services\users.py:107:4: R0913: Too many arguments (7/5) (too-many-arguments)
+************* Module app.ui.admin
+app\ui\admin.py:23:0: R0901: Too many ancestors (9/7) (too-many-ancestors)
+app\ui\admin.py:23:0: R0902: Too many instance attributes (17/7) (too-many-instance-attributes)
+************* Module app.ui.app
+app\ui\app.py:23:0: R0902: Too many instance attributes (13/7) (too-many-instance-attributes)
+************* Module app.ui.base
+app\ui\base.py:14:0: R0901: Too many ancestors (8/7) (too-many-ancestors)
+************* Module app.ui.customer
+app\ui\customer.py:29:0: R0901: Too many ancestors (9/7) (too-many-ancestors)
+app\ui\customer.py:29:0: R0902: Too many instance attributes (31/7) (too-many-instance-attributes)
+************* Module app.ui.login
+app\ui\login.py:21:0: R0901: Too many ancestors (8/7) (too-many-ancestors)
+app\ui\login.py:21:0: R0902: Too many instance attributes (9/7) (too-many-instance-attributes)
+************* Module app.ui.merchant
+app\ui\merchant.py:30:0: R0901: Too many ancestors (9/7) (too-many-ancestors)
+app\ui\merchant.py:30:0: R0902: Too many instance attributes (33/7) (too-many-instance-attributes)
+app\ui\merchant.py:550:0: R0902: Too many instance attributes (8/7) (too-many-instance-attributes)
+************* Module app.ui.panels
+app\ui\panels.py:11:0: R0901: Too many ancestors (8/7) (too-many-ancestors)
+************* Module app.ui.rider
+app\ui\rider.py:25:0: R0901: Too many ancestors (9/7) (too-many-ancestors)
+app\ui\rider.py:25:0: R0902: Too many instance attributes (9/7) (too-many-instance-attributes)
+************* Module app.ui.widgets
+app\ui\widgets.py:91:0: R0913: Too many arguments (7/5) (too-many-arguments)
+************* Module app.ui.__init__
+app\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==app.ui.admin:[276:282]
+==app.ui.merchant:[504:510]
+            add_row(
+                self.refund_tree,
+                refund.refund_id,
+                (
+                    refund.refund_id,
+                    refund.order_id, (duplicate-code)
+app\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==app.cli:[42:47]
+==app.seed:[156:161]
+        "merchant_a": merchant_a.user_id,
+        "merchant_b": merchant_b.user_id,
+        "rider": rider.user_id,
+        "store_a": store_a.store_id,
+        "store_b": store_b.store_id, (duplicate-code)
+app\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==app.domain.models:[248:253]
+==app.domain.pricing:[23:31]
+    goods_amount: Decimal
+    packing_fee: Decimal
+    delivery_fee: Decimal
+    discount_amount: Decimal
+    payable_amount: Decimal
+
+    @property
+    def note(self) -> str: (duplicate-code)
+app\ui\__init__.py:1:0: R0801: Similar lines in 2 files
+==app.services.orders:[54:59]
+==app.services.refunds:[43:48]
+        super().__init__(repos, settings)
+        self.audit = audit
+        self.notifications = notifications
+        self.lifecycle = lifecycle
+        self.payments = payments (duplicate-code)
+
+-------------------------------------------------------------------
+Your code has been rated at 9.88/10 (previous run: 10.00/10, -0.12)
+

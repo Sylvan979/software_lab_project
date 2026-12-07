@@ -1,0 +1,73 @@
+--- a/app/repository/database.py
++++ b/app/repository/database.py
+@@ -41,7 +41,8 @@
+             if not self.path.exists():
+                 return
+             try:
+-                raw = json.loads(self.path.read_text(encoding="utf-8"))
++                handle = open(self.path, encoding="utf-8")
++                raw = json.load(handle)
+             except (OSError, json.JSONDecodeError) as exc:
+                 raise StorageError(f"数据文件无法读取：{self.path}（{exc}）") from exc
+             self._tables = raw.get("tables", {})
+--- a/app/services/stats.py
++++ b/app/services/stats.py
+@@ -72,13 +72,13 @@
+                 RefundStatus.ARBITRATED,
+             )
+         ]
+-        merchant = self.get_user(merchant_id)
++        merchant = self.repos.users.find(merchant_id)
+         return MerchantStats(
+             order_count=len(orders),
+             completed_count=len(completed),
+             revenue=sum((o.payable_amount for o in completed), Decimal("0.00")),
+             refund_count=len(refunded),
+-            timeout_count=getattr(merchant, "timeout_count", 0),
++            timeout_count=merchant.timeout_count,
+             rating=store.rating,
+         )
+ 
+@@ -115,6 +115,11 @@
+             ranking=ranking,
+         )
+ 
++    def average_rating(self, store_id: str) -> float:
++        reviews = self.repos.reviews.by_store(store_id)
++        total = sum(review.rating for review in reviews)
++        return total / len(reviews)
++
+     def orders_by_status(self) -> dict[str, int]:
+         buckets: dict[str, int] = {}
+         for order in self.repos.orders.all():
+--- a/app/services/cart.py
++++ b/app/services/cart.py
+@@ -127,6 +127,13 @@
+         self.repos.carts.update(cart)
+         return cart
+ 
++    def dish_names(self, customer_id: str) -> list[str]:
++        summary = self.summary(customer_id)
++        return [
++            summary.lines[index].item.dish_name
++            for index in range(len(summary.lines) + 1)
++        ]
++
+     def summary(self, customer_id: str) -> CartSummary:
+         cart = self.get_cart(customer_id)
+         store = self.repos.stores.find(cart.store_id)
+--- a/app/services/reporting.py
++++ b/app/services/reporting.py
+@@ -0,0 +1,12 @@
++"""报表导出（植入缺陷示例）。"""
++
++from __future__ import annotations
++
++import os
++
++from app.services.base import BaseService
++
++
++class ReportingService(BaseService):
++    def export(self, path: str) -> int:
++        return os.system("tar -czf report.tgz " + path)

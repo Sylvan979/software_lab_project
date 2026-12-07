@@ -1,0 +1,12 @@
+{
+  "1": {
+    "CWE": "CWE-404",
+    "name": "ResourceLeakOnOpen",
+    "File": "app/repository/database.py",
+    "Line": "44",
+    "At": "handle = open(self.path, encoding=\"utf-8\")\\nraw = json.load(handle)",
+    "tool": "Pylint 4.1.3 / R1732 consider-using-with",
+    "scope": "植入缺陷 P2 的临时副本",
+    "verdict": "真实缺陷：文件句柄未关闭，Windows 下会阻止数据文件被替换"
+  }
+}

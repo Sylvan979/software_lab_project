@@ -1,0 +1,42 @@
+{
+  "1": {
+    "CWE": "CWE-694",
+    "name": "OrderRepositoryPrimaryKeyMayUseStoreId",
+    "File": "app/repository/repositories.py",
+    "Line": "80",
+    "At": "for f in dataclass_fields(entity): if f.name.endswith(\"_id\"):",
+    "model": "DeepSeek-V3.2（代码审计会话）",
+    "verdict": "误报：Order 的字段声明顺序中 order_id 在 store_id 之前，实际不会取错",
+    "reason": "按字段声明顺序取第一个非空主键，且已有订单嵌套持久化测试覆盖"
+  },
+  "2": {
+    "CWE": "CWE-362",
+    "name": "TkinterCrossThreadUIUpdate",
+    "File": "app/ui/app.py",
+    "Line": "1",
+    "At": "self.after(2000, self._tick)",
+    "model": "DeepSeek-V3.2（代码审计会话）",
+    "verdict": "误报：定时任务与按钮回调都在 Tk 主线程，未创建工作线程",
+    "reason": "服务层虽使用 RLock，但当前没有跨线程调用路径"
+  },
+  "3": {
+    "CWE": "CWE-89",
+    "name": "JsonStorageSqlInjection",
+    "File": "app/repository/database.py",
+    "Line": "44",
+    "At": "json.loads(self.path.read_text(...))",
+    "model": "DeepSeek-V3.2（代码审计会话）",
+    "verdict": "误报：项目不使用 SQL/ORM，数据以 JSON 文件整体读写",
+    "reason": "把通用 Web 安全清单套到了本地文件存储上"
+  },
+  "4": {
+    "CWE": "CWE-798",
+    "name": "HardcodedDemoVerificationCode",
+    "File": "app/config.py",
+    "Line": "43",
+    "At": "demo_code: str = \"123456\"",
+    "model": "DeepSeek-V3.2（代码审计会话）",
+    "verdict": "误报：REQ-024 明确不接短信网关，固定验证码是演示约束",
+    "reason": "真实部署需替换为短信服务，但不属于本次实验范围"
+  }
+}

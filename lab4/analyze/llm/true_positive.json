@@ -1,0 +1,57 @@
+{
+  "1": {
+    "CWE": "CWE-682",
+    "name": "OrderAmountUsesStaleCartPrice",
+    "File": "app/services/orders.py",
+    "Line": "108",
+    "At": "amounts = calculate_amounts(summary.goods_amount, delivery_fee_for(distance), settings)",
+    "model": "DeepSeek-V3.2（代码审计会话）",
+    "impact": "加购后商家改价时，订单明细按新价、应付金额按旧价，二者不一致",
+    "reproduced": "改价 26.00→99.00 后下单，明细合计 99.00，goods_amount 仍为 26.00",
+    "fixed": true
+  },
+  "2": {
+    "CWE": "CWE-390",
+    "name": "SwallowedRefundFailure",
+    "File": "app/services/orders.py",
+    "Line": "419",
+    "At": "except Exception:\\n    pass",
+    "model": "DeepSeek-V3.2（代码审计会话）",
+    "impact": "接单超时退款失败仍取消订单并通知“已全额退款”，违反 REQ-016",
+    "reproduced": "删除支付流水后触发接单超时，订单仍变为已取消",
+    "fixed": true
+  },
+  "3": {
+    "CWE": "CWE-665",
+    "name": "DefaultAddressFlagNotUpdated",
+    "File": "app/services/users.py",
+    "Line": "141",
+    "At": "customer.default_address_id = remaining[0].address_id if remaining else None",
+    "model": "DeepSeek-V3.2（代码审计会话）",
+    "impact": "删除默认地址后指针指向新地址，但新地址 is_default 仍为 False",
+    "reproduced": "两个地址时删除默认地址，剩余地址 pointer=ADR-0003、is_default=False",
+    "fixed": true
+  },
+  "4": {
+    "CWE": "CWE-20",
+    "name": "AddressUpdateSkipsValidation",
+    "File": "app/services/users.py",
+    "Line": "126",
+    "At": "address.detail = detail.strip()",
+    "model": "DeepSeek-V3.2（代码审计会话）",
+    "impact": "修改地址未校验门牌长度与坐标非负，可绕过 REQ-020 的地址校验",
+    "reproduced": "update_address(detail='短', x_km=-1) 成功写入",
+    "fixed": true
+  },
+  "5": {
+    "CWE": "CWE-20",
+    "name": "CodecTrustsPersistedMarkers",
+    "File": "app/repository/codec.py",
+    "Line": "66",
+    "At": "enum_name, member_name = qualified.split(\".\", 1)",
+    "model": "DeepSeek-V3.2（代码审计会话）",
+    "impact": "损坏的 __enum__/__decimal__ 标记抛 AttributeError/KeyError，绕过 StorageError 处理",
+    "reproduced": "decode({'__enum__': None}) 抛 AttributeError（模糊测试最小反例）",
+    "fixed": true
+  }
+}

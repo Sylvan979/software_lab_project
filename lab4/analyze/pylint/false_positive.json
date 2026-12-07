@@ -1,0 +1,52 @@
+{
+  "1": {
+    "CWE": "N/A",
+    "name": "too-many-instance-attributes",
+    "File": "app/domain/models.py",
+    "Line": "242",
+    "At": "@dataclass(kw_only=True)\\nclass Order:",
+    "tool": "Pylint 默认设计规则 R0902",
+    "verdict": "误报：Order 的 30 余个字段来自实验二类图与状态机，属于领域模型固有结构",
+    "reason": "项目 .pylintrc 已显式关闭该规则；字段数量不构成缺陷"
+  },
+  "2": {
+    "CWE": "N/A",
+    "name": "too-many-arguments",
+    "File": "app/services/orders.py",
+    "Line": "44",
+    "At": "def __init__(self, repos, settings, audit, notifications, lifecycle, payments, cart, delivery)",
+    "tool": "Pylint 默认设计规则 R0913",
+    "verdict": "误报：服务依赖通过构造函数显式注入，便于替换与测试",
+    "reason": "构造参数对应分层组件，不是调用方需要理解的业务参数"
+  },
+  "3": {
+    "CWE": "N/A",
+    "name": "too-many-ancestors",
+    "File": "app/ui/customer.py",
+    "Line": "29",
+    "At": "class CustomerView(BaseView):",
+    "tool": "Pylint 默认设计规则 R0901",
+    "verdict": "误报：Tkinter/ttk 控件继承链天然较深",
+    "reason": "继承深度由 GUI 框架决定，项目 .pylintrc 已关闭"
+  },
+  "4": {
+    "CWE": "N/A",
+    "name": "too-many-statements",
+    "File": "app/cli.py",
+    "Line": "60",
+    "At": "def run_demo(ctx: AppContext) -> int:",
+    "tool": "Pylint 默认设计规则 R0915",
+    "verdict": "误报：演示脚本按步骤线性展开，便于对照报告阅读",
+    "reason": "命令行演示不是生产业务逻辑，拆分反而降低可读性"
+  },
+  "5": {
+    "CWE": "N/A",
+    "name": "duplicate-code",
+    "File": "app/ui/__init__.py",
+    "Line": "1",
+    "At": "四端视图的表格与按钮装配代码",
+    "tool": "Pylint 默认设计规则 R0801",
+    "verdict": "误报：界面按钮装配存在少量同构代码，但各角色交互与字段不同",
+    "reason": "抽象成通用表单会增加条件分支，收益低于维护成本"
+  }
+}

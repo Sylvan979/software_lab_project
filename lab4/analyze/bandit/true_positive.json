@@ -1,0 +1,32 @@
+{
+  "1": {
+    "CWE": "CWE-390",
+    "name": "TryExceptPassOnRefund",
+    "File": "app/services/orders.py",
+    "Line": "419",
+    "At": "except Exception:  # noqa: BLE001\\n    pass",
+    "tool": "Bandit 1.9.4 / B110 try_except_pass",
+    "scope": "项目真实代码（修复前）",
+    "verdict": "真实缺陷：退款失败被吞掉，订单仍被取消并提示“已全额退款”"
+  },
+  "2": {
+    "CWE": "CWE-78",
+    "name": "CommandInjectionViaOsSystem",
+    "File": "app/services/reporting.py",
+    "Line": "12",
+    "At": "return os.system(\"tar -czf report.tgz \" + path)",
+    "tool": "Bandit 1.9.4 / B605 start_process_with_a_shell",
+    "scope": "植入缺陷 P5 的临时副本",
+    "verdict": "真实缺陷：外部输入直接拼进 shell 命令"
+  },
+  "3": {
+    "CWE": "CWE-617",
+    "name": "AssertUsedForRuntimeValidation",
+    "File": "app/services/orders.py",
+    "Line": "83",
+    "At": "assert store is not None",
+    "tool": "Bandit 1.9.4 / B101 assert_used",
+    "scope": "项目真实代码（修复前）",
+    "verdict": "真实缺陷：python -O 会移除断言，校验失效后变成 AttributeError"
+  }
+}
